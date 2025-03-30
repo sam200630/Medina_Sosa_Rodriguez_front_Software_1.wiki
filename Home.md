@@ -67,7 +67,3 @@ OAuth2 delega la autorización a un **servidor de autorización** que otorga un 
 ![OAuth2, OpenID Connect y TLS](https://github.com/user-attachments/assets/b8ee3fd8-f2bf-4507-87e5-d3a3b506c70a)
 
 ---
-
-Este código está listo para ser añadido a tu **Wiki de GitHub**. Solo tienes que copiar y pegar el contenido, y las imágenes se cargarán correctamente en la wiki de tu repositorio.
-
-Si necesitas más detalles o cambios adicionales, ¡no dudes en decírmelo!
