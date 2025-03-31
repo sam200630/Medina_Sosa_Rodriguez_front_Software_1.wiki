@@ -1,69 +1,63 @@
-# Parte Conceptual: Seguridad y Autenticación en Microservicios
+# Implementación de Seguridad en la Página Web
 
-## 1. **Autenticación y Autorización en Microservicios**
+La seguridad en nuestra aplicación es crucial para garantizar que solo los usuarios autorizados tengan acceso a las diferentes funcionalidades y datos sensibles. A continuación, se describe cómo implementamos la seguridad en la aplicación utilizando conceptos clave como **Autenticación**, **Autorización** y **Protección de Rutas**.
 
-En un sistema basado en microservicios, la **autenticación** y la **autorización** son esenciales para proteger los recursos y garantizar que solo los usuarios o servicios autorizados tengan acceso a ciertas funcionalidades.
+## 1. **Autenticación y Autorización**
 
-- **Autenticación**: El proceso mediante el cual se verifica la identidad de un usuario o servicio. En un entorno de microservicios, esto se logra utilizando mecanismos como tokens (por ejemplo, OAuth2).
-  
-- **Autorización**: Una vez que un usuario o servicio está autenticado, la autorización asegura que tenga acceso a los recursos solicitados. Esto se implementa a través de **roles** y **permisos** que definen las acciones que un usuario puede realizar sobre un recurso.
+La **autenticación** y la **autorización** son los pilares fundamentales para proteger las aplicaciones web. En nuestra plataforma, implementamos un flujo de autenticación utilizando **OAuth2** para garantizar que los usuarios puedan acceder de manera segura a los recursos.
 
-**Flujo de Autenticación y Autorización con OAuth2:**
+### Flujo de Autenticación:
+1. **Inicio de sesión**: El usuario ingresa sus credenciales (usuario y contraseña) en el formulario de inicio de sesión.
+2. **Generación de token de acceso**: Al validar las credenciales del usuario, la aplicación obtiene un **token de acceso** (utilizando OAuth2). Este token es utilizado para autenticar al usuario y permitirle el acceso a las funcionalidades protegidas de la aplicación.
+3. **Validación del token**: Cada vez que el usuario hace una solicitud a un recurso protegido, la aplicación valida que el token esté presente y sea válido. Si el token no es válido, el usuario no podrá acceder al recurso y será redirigido a la página de error 403 (Acceso no autorizado).
 
-1. El **Usuario** se autentica enviando sus credenciales al **Servidor de Autenticación**.
-2. El servidor de autenticación valida las credenciales y genera un **Access Token** (token de acceso), que se utiliza para autorizar las solicitudes a los microservicios.
-3. El **Microservicio** recibe el token y lo valida para verificar que el usuario tiene acceso a los recursos solicitados. Si el token es válido y el usuario tiene permisos adecuados, el microservicio permite el acceso al recurso.
-
-### Diagrama de Autenticación y Autorización con OAuth2
-![Imagen de WhatsApp 2025-03-30 a las 18 13 04_61382a45](https://github.com/user-attachments/assets/0e85c77a-281f-4427-a8af-4cfeb713fa67)
+### Diagrama de Autenticación y Autorización en Microservicios
+![Flujo de Autenticación y Autorización](https://github.com/user-attachments/assets/86eacf9f-0a04-468f-8a35-16352776421a)
 
 ---
 
-## 2. **Implementación de OAuth2 y OpenID Connect**
+## 2. **Implementación de OAuth2 y OpenID Connect (OIDC)**
 
-### **OAuth2**
+**OAuth2** es un protocolo estándar de autorización que permite a las aplicaciones acceder a recursos en nombre de un usuario sin exponer sus credenciales. Al utilizar OAuth2, permitimos que los usuarios puedan autorizar a nuestra aplicación para que actúe en su nombre sin tener que compartir su contraseña directamente.
 
-**OAuth2** es el protocolo de autorización más comúnmente utilizado para permitir que las aplicaciones de terceros accedan a los recursos de un usuario sin que el usuario tenga que compartir sus credenciales (como nombre de usuario y contraseña).
-
-OAuth2 delega la autorización a un **servidor de autorización** que otorga un **token de acceso**. Este token permite a la aplicación de terceros acceder a los recursos en nombre del usuario, sin tener que almacenar o gestionar directamente las credenciales del usuario.
-
-- **Flujos comunes de OAuth2**:
-  - **Authorization Code Flow**: Utilizado en aplicaciones web para manejar de forma segura las credenciales de usuario.
-  - **Implicit Flow**: Usado principalmente en aplicaciones web del lado del cliente, donde el token de acceso se entrega directamente.
-  - **Client Credentials Flow**: Usado para que una aplicación acceda a recursos protegidos sin necesidad de que un usuario final esté involucrado.
-
-### **OpenID Connect (OIDC)**
-
-**OpenID Connect** (OIDC) es una extensión de OAuth2 que proporciona autenticación además de autorización. Permite que una aplicación no solo acceda a los recursos del usuario, sino que también obtenga información sobre la identidad del usuario.
-
-- OIDC utiliza un flujo muy similar a OAuth2, pero agrega el **ID Token**. Este token contiene información de la identidad del usuario (como el nombre, correo electrónico y otros datos de perfil), lo que permite a la aplicación saber quién está autenticado.
-
----
-
-## 3. **Seguridad en la Comunicación (TLS, mTLS)**
-
-### **TLS (Transport Layer Security)**
-
-**TLS** es un protocolo criptográfico que asegura las comunicaciones en redes de computadoras. Su principal función es proteger los datos en tránsito mediante **encriptación**, **autenticación** e **integridad**. En un entorno de microservicios, TLS asegura que las solicitudes y respuestas entre los servicios no puedan ser interceptadas ni alteradas por actores no autorizados.
-
-- **Funcionamiento de TLS**:
-  1. El cliente y el servidor negocian una **conexión segura** mediante un proceso de **certificados**.
-  2. Se establecen claves de encriptación y autenticación.
-  3. Todos los datos transmitidos entre ellos son **encriptados**, protegiendo así la confidencialidad e integridad de la comunicación.
-
-### **mTLS (Mutual TLS)**
-
-**mTLS** es una extensión de TLS donde tanto el **cliente** como el **servidor** se autentican mutuamente utilizando certificados. Mientras que TLS solo requiere que el servidor tenga un certificado, mTLS requiere que ambos, el cliente y el servidor, validen sus identidades. Esto proporciona un nivel adicional de seguridad al asegurar que solo los servicios autenticados puedan comunicarse entre sí.
-
-- **Funcionamiento de mTLS**:
-  1. El cliente presenta su certificado al servidor.
-  2. El servidor valida el certificado del cliente.
-  3. La comunicación se establece solo si ambos servicios se autentican correctamente.
-
----
+**OpenID Connect (OIDC)** es una capa de identidad construida sobre OAuth2 que proporciona información sobre el usuario autenticado, como su nombre y rol. Esta capa es crucial para obtener los detalles del usuario y determinar si el usuario tiene permisos para acceder a recursos específicos dentro de la aplicación.
 
 ### Diagrama de OAuth2, OpenID Connect y TLS
+![image](https://github.com/user-attachments/assets/04f75aba-0f14-48a1-b517-5e0a67d1a097)
+---
 
-![OAuth2, OpenID Connect y TLS](https://github.com/user-attachments/assets/b8ee3fd8-f2bf-4507-87e5-d3a3b506c70a)
+## 3. **Protección de Rutas y Control de Acceso**
+
+Para asegurar que solo los usuarios autorizados puedan acceder a ciertas páginas, implementamos un sistema de protección de rutas.
+
+### Uso de **PrivateRoute**:
+**PrivateRoute** es un componente que se encarga de proteger las rutas. Verifica si el usuario está autenticado (si tiene un token de acceso válido). Si el token no es válido o está ausente, el usuario es redirigido automáticamente a la página de error 403, que le informa que no tiene acceso a esa ruta.
+
+- Si el token es válido, el componente permite el acceso a la ruta solicitada.
+- Si el token no es válido, el componente redirige al usuario a la página de error **403** (Acceso no autorizado).
+
+### Redirección a Error 403:
+Cuando el usuario intenta acceder a una ruta protegida sin el token de acceso válido, nuestra aplicación le muestra una página con el mensaje "¡Acceso No Autorizado!" y le ofrece la opción de regresar al login.
+
+### Página de Error 403 - Acceso No Autorizado
+![image](https://github.com/user-attachments/assets/8a64cdf2-09d6-4623-958d-b248d25fdddb)
 
 ---
+
+## 4. **Seguridad en la Comunicación: TLS y mTLS**
+
+Para proteger las comunicaciones entre el cliente y el servidor, implementamos **TLS (Transport Layer Security)** y **mTLS (Mutual TLS)**.
+
+### **TLS**:
+El **TLS** asegura que los datos transmitidos entre el cliente y el servidor estén cifrados, protegiendo la privacidad e integridad de los datos. Esto previene que los datos sean interceptados o manipulados mientras se encuentran en tránsito.
+
+### **mTLS**:
+**mTLS** extiende TLS para proporcionar autenticación bidireccional. Es decir, tanto el cliente como el servidor deben autenticarse mutuamente utilizando certificados digitales. Esto mejora aún más la seguridad y asegura que ambas partes de la comunicación sean legítimas.
+
+---
+
+## Conclusión
+
+La implementación de la **autenticación**, **autorización** y la **protección de rutas** en nuestra aplicación asegura que solo los usuarios válidos tengan acceso a los recursos protegidos. Con OAuth2 y OpenID Connect, proporcionamos una experiencia de inicio de sesión segura y eficiente, mientras que TLS y mTLS garantizan que la comunicación entre el cliente y el servidor sea segura.
+
+A través de esta arquitectura, aseguramos que los usuarios tengan acceso solo a lo que están autorizados a ver, proporcionando un sistema robusto de control de acceso.
